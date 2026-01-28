@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>HTTP_418</title>
+    <style>
+      body {
+  background: #000; /* Важно для AR! Фон будет прозрачным */
+  margin: 0;
+  padding: 20px;
+  font-family: 'Courier New', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.container {
+  width: 100%;
+  max-width: 800px;
+}
+.terminal {
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.terminal-header {
+  background-color: #323233;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+}
+.terminal-dot {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.terminal-title {
+  color: #a0a0a0;
+  font-size: 0.9em;
+  margin-left: 10px;
+}
+.terminal-body {
+  padding: 25px;
+  color: #33ff33; /* Классический зелёный цвет терминала */
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 400px;
+  white-space: pre-wrap; /* Сохраняет переносы строк */
+}
+.code-line {
+  display: block;
+  margin-bottom: 2px;
+}
+.comment {
+  color: #6a9955; /* Зелёный для комментариев */
+}
+.keyword {
+  color: #569cd6; /* Синий для ключевых слов */
+}
+.function {
+  color: #dcdcaa; /* Желтоватый для функций */
+}
+.string {
+  color: #ce9178; /* Оранжевый для строк */
+}
+.error {
+  color: #f44747; /* Красный для ошибок */
+}
+.cursor {
+  color: #33ff33;
+  font-weight: bold;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+    </style>
+</head>
+<body>
+<!-- Контейнер с эффектом печатающегося кода -->
+<div class="container">
+  <div class="terminal">
+    <div class="terminal-header">
+      <span class="terminal-dot" style="background:#ff5f56;"></span>
+      <span class="terminal-dot" style="background:#ffbd2e;"></span>
+      <span class="terminal-dot" style="background:#27ca3f;"></span>
+      <span class="terminal-title">КОКТЕЙЛЬ_DEBUG.exe</span>
+    </div>
+    <div class="terminal-body">
+      <!-- Текст с эффектом печатания будет вставлен сюда скриптом -->
+      <div id="typed-output"></div>
+      <span id="cursor" class="cursor">_</span>
+    </div>
+  </div>
+</div>
+
+
+    <script>
+   // Ваш текст с разбивкой на строки и классами для подсветки
+const codeLines = [
+  {text: "КОКТЕЙЛЬ: HTTP_418.teapot", class: "keyword"},
+  {text: "СТАТУС: Ошибка исполнения... Прерван.", class: "error"},
+  {text: "ПРОТОКОЛ: ДЕКОМПИЛЯЦИЯ_КЛАССИКИ", class: ""},
+  {text: "", class: ""},
+  {text: "// ИСХОДНЫЙ КОД (УСТАРЕВШИЙ)", class: "comment"},
+  {text: "FUNCTION RedSnapper ", class: ""},
+  {text: "    RETURN <томатный_сок, джин, перец, сельдерей>;", class: "string"},
+  {text: "}", class: ""},
+  {text: "", class: ""},
+  {text: "FUNCTION DryMartini", class: ""},
+  {text: "    RETURN <джин, вермут, оливка>;", class: "string"},
+  {text: "}", class: ""},
+  {text: "", class: ""},
+  {text: "// АНАЛИЗ И ДЕБАГГИНГ", class: "comment"},
+  {text: "ERROR: Избыточная_текстура.", class: "error"},
+  {text: "ERROR: Избыточный_объем.", class: "error"},
+  {text: "ERROR: Устаревший_интерфейс_подачи(оливка).", class: "error"},
+  {text: "", class: ""},
+  {text: "// НОВЫЙ АЛГОРИТМ (ОПТИМИЗИРОВАННЫЙ)", class: "comment"},
+  {text: "PROTOCOL Umami_Cordial", class: ""},
+  {text: "    INPUT: Томат(Solanum_lycopersicum) // Глутамат", class: ""},
+  {text: "    INPUT: Перец болгарский (Capsicum_annuum) // Пиразин, фруктоза", class: ""},
+  {text: "    INPUT: Руккола(Eruca_sativa) // Изотиоцианаты", class: ""},
+  {text: "    PROCESS: Агар_фильтрация() -> УДАЛИТЬ(клетчатка, мякоть);", class: ""},
+  {text: "    OUTPUT: Матрица_умами_чистая; // Прозрачный кордиал", class: ""},
+  {text: "}", class: ""},
+  {text: "", class: ""},
+  {text: "PROTOCOL Tactile_Interface", class: ""},
+  {text: "    INPUT: Рассол_оливковый(NaCl, глутамат);", class: ""},
+  {text: "    PROCESS: Эмульсификация (ксантан, мальтодекстрин);", class: ""},
+  {text: "    OUTPUT: Пена_тактильная; // Первичный контакт", class: ""},
+  {text: "}", class: ""},
+  {text: "", class: ""},
+  {text: "FUNCTION HTTP_418", class: ""},
+  {text: "    BASE: Джин_Barrister(\"Правовая_основа\");", class: ""},
+  {text: "    LAYER_1: CALL Umami_Cordial -> 40ml;", class: ""}, // Исправлено: Umani -> Umami
+  {text: "    LAYER_2: CALL Tactile_Interface -> 15mm;", class: ""},
+  {text: "    METHOD: Стир(@-8°C); // Синхронизация данных", class: ""},
+  {text: "    VESSEL: Пони_гласс(\"Минимализм\");", class: ""},
+  {text: "    LOG: \"Ошибка 418 - изящная. Классика разобрана на детали и собрана заново.\";", class: "string"},
+  {text: "    RETURN <Нейро-коктейль, Элегантность, Провокация>;", class: "string"},
+  {text: "}", class: ""}
+];
+
+const outputElement = document.getElementById('typed-output');
+const cursorElement = document.getElementById('cursor');
+let lineIndex = 0;
+let charIndex = 0;
+const baseDelay = 10; // СКОРОСТЬ УВЕЛИЧЕНА (было 30, стало 18)
+const newLineDelay = 500; // Небольшая пауза перед новой строкой
+
+function typeLine() {
+  if (lineIndex >= codeLines.length) {
+cursorElement.style.display = 'none';
+    return;
+  }
+
+  const currentLine = codeLines[lineIndex];
+  const span = document.createElement('span');
+  span.className = `code-line ${currentLine.class}`;
+  outputElement.appendChild(span);
+
+  function typeChar() {
+    if (charIndex < currentLine.text.length) {
+      span.textContent += currentLine.text.charAt(charIndex);
+      charIndex++;
+      setTimeout(typeChar, baseDelay + Math.random() * 20);
+    } else {
+      outputElement.appendChild(document.createElement('br'));
+      charIndex = 0;
+      lineIndex++;
+      
+      let delay = newLineDelay;
+      if (currentLine.text === "") delay = 200;
+      if (currentLine.class === "error") delay = 400; // Паузы после ошибок также сокращены
+      if (currentLine.class === "comment") delay = 300;
+
+      setTimeout(typeLine, delay);
+    }
+  }
+  typeChar();
+}
+
+setTimeout(typeLine, 400);
+
+    </script>
+</body>
+</html>
